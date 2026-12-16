@@ -1,3 +1,9 @@
+# local environment
+.venv/
+
+# generated analysis dumps (reproducible from scripts)
+*_out.txt
+
 # caches / local junk
 __pycache__/
 *.pyc
