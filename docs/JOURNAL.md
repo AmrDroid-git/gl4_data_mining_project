@@ -29,3 +29,9 @@ We chose **delay prediction on Indian domestic flights and railways** (`class`: 
 3. **Next (EDA, Clustering & Modeling):** Perform exploratory analysis, clustering, and supervised classification (`class`) on both clean datasets.
 
 ## Next Steps
+
+2. **Done (Train Phase 1 & Phase 2 — Complete):**
+   - Profiled `train/phase0_raw/train1.csv` (`train/phase1_profiling/profile.py` & `FINDINGS.md`): verified `15,000` rows across September 2024 with `0` nulls, `100%` equality between `arr_delay` and `dep_delay`, and `100%` timestamp arithmetic consistency within $\pm 1$ min.
+   - Cleaned timestamps, zero-padded 5-digit `train_number`, engineered domain & station congestion features (`train_category`, `dwell_time_min`, `station_daily_trains`, `station_unique_trains`), and enriched station metadata + hourly Open-Meteo weather (`clean_trains.py`, `enrich_weather.py`), producing **`train/phase2_cleaning/trains_clean.csv` (15,000 rows × 28 columns, 0 nulls)** with binary target `class` (`0`: **9,293 [61.95%]**, `1`: **5,707 [38.05%]**).
+
+## Next Steps
