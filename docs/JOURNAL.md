@@ -19,8 +19,10 @@ We chose **delay prediction on Indian domestic flights and railways** (`class`: 
 - **Flight domain (`flight/phase0_raw/`):** `flight2.csv` (historical delays with hourly weather), `flight3.csv` (recent 2025 flight logs), and `flight4_raw.csv` / `flight4_clean.csv` (airline timetables); `flight1.csv` removed after profiling (links in `docs/LINKS.md`).
 - **Train domain (`train/phase0_raw/`):** `train1.csv` (15,000 Indian Railways station arrival/departure records from September 2024).
 
-## Next Steps
+## Progress & Next Steps
 
-1. Harmonize, deduplicate, and clean the delay-labeled flight and train tables on `main`.
-2. Define the target `class` (`< 15 min` vs. `>= 15 min` delay) and remove post-event leakage features.
-3. Enrich missing weather/calendar context via the Open-Meteo archive API before EDA, clustering, and modeling.
+1. **Done (Flight Phase 2):** Cleaned `flight4_raw.csv` into a route-by-weekday congestion lookup (`route_sched_flights`, `route_active_airlines`), merged and deduplicated `flight2.csv` + `flight3.csv` into `flight/phase2_cleaning/flights_merged_clean.csv` (**10,817 completed flights × 33 columns** after removing 79 cancelled flights), and defined binary target `class` (`>= 15 min` arrival delay: **7,225 on-time [66.8%]**, **3,592 delayed [33.2%]**).
+2. **Next (Flight Weather Enrichment):** Backfill missing weather columns for the 185 `flight3` rows via the Open-Meteo archive API.
+3. **Next (Train Domain):** Profile, clean, and weather-enrich `train/phase0_raw/train1.csv` (15,000 Indian Railways logs).
+
+## Next Steps
