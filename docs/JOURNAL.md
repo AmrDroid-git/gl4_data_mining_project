@@ -21,8 +21,11 @@ We chose **delay prediction on Indian domestic flights and railways** (`class`: 
 
 ## Progress & Next Steps
 
-1. **Done (Flight Phase 2):** Cleaned `flight4_raw.csv` into a route-by-weekday congestion lookup (`route_sched_flights`, `route_active_airlines`), merged and deduplicated `flight2.csv` + `flight3.csv` into `flight/phase2_cleaning/flights_merged_clean.csv` (**10,817 completed flights × 33 columns** after removing 79 cancelled flights), and defined binary target `class` (`>= 15 min` arrival delay: **7,225 on-time [66.8%]**, **3,592 delayed [33.2%]**).
-2. **Next (Flight Weather Enrichment):** Backfill missing weather columns for the 185 `flight3` rows via the Open-Meteo archive API.
-3. **Next (Train Domain):** Profile, clean, and weather-enrich `train/phase0_raw/train1.csv` (15,000 Indian Railways logs).
+1. **Done (Flight Phase 2 — Complete):**
+   - Cleaned `flight4_raw.csv` into a route-by-weekday congestion lookup (`route_sched_flights`, `route_active_airlines`) and merged `flight2.csv` + `flight3.csv` (`merge_and_enrich_flights.py`).
+   - Backfilled missing weather fields on all 185 `flight3.csv` rows via the Open-Meteo archive API (`enrich_weather.py`).
+   - Reconstructed 81 `-1` `act_arr` timestamps and dropped sparse/constant/leakage columns (`flight_number`, `cancelled`, `air_time_min`, `delay_category_5`) via `clean_merged_columns.py`, yielding **`flight/phase2_cleaning/flights_merged_clean.csv` (10,817 rows × 29 columns, 0 nulls)** with binary target `class` (`0`: **7,225 [66.8%]**, `1`: **3,592 [33.2%]**).
+2. **Next (Train Domain):** Profile (`train/phase1_profiling/`) and clean (`train/phase2_cleaning/`) `train/phase0_raw/train1.csv` (15,000 Indian Railways records), then enrich missing weather features via Open-Meteo.
+3. **Next (EDA, Clustering & Modeling):** Perform exploratory analysis, clustering, and supervised classification (`class`) on both clean datasets.
 
 ## Next Steps
