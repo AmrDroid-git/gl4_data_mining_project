@@ -17,3 +17,5 @@ Script: `merge_and_enrich_flights.py` (reads `../phase0_raw/`).
 | -------------------------- | -----: | ---: | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `flights_merged_all.csv`   | 10,896 |   31 | All deduplicated flights from `flight2` + `flight3` (includes 79 cancelled flights)                                                |
 | `flights_merged_clean.csv` | 10,817 |   32 | Completed flights only (`10,632` from `flight2`, `185` from `flight3`); `class=0`: **7,225 (66.8%)**, `class=1`: **3,592 (33.2%)** |
+
+4. **Weather Backfill (`enrich_weather.py`):** Filled the 185 `flight3.csv` rows that lacked weather data by querying the Open-Meteo archive API at each origin airport and scheduled departure hour, mapping WMO weather codes into `flight2`'s `weather_desc` vocabulary (`0` nulls remaining across all 7 weather columns).
