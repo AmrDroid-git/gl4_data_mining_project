@@ -1,0 +1,94 @@
+                      FICHE PROJET– Data Mining
+
+Module                Machine Learning & Data Mining
+Parcours              Ingénieur Informatique Génie Logiciel
+Niveau                4ème année
+Semestre              S1
+Modalité              Equipe de 6 ou 7 personnes
+Durée                 Un mois
+Dépôt                 Espace de soumission sur Classroom
+
+
+1. Description et Objectifs du projet
+L’objectif de ce projet est d’appréhender la méthode CRISP-DM présentée en cours. À
+cette fin, l’étudiant doit choisir l’un des sujets ci-dessous et produire un rapport détaillé,
+conforme aux exigences et à la structure demandée.
+
+Liste des sujets
+Sujet 1 : Prévision de risque de retards pour les trains et les avions
+Sujet 2 : Le Data Mining pour la prévision de succès des films
+Sujet 3 : Prédiction de prix de ventes d’appartements au grand Tunis
+
+2. Organisation du projet
+
+Important : Le projet est réalisé progressivement en 2 livrables.
+
+Chaque étudiant est amené à déposer les 2 livrables progressivement sur Classroom
+(le rapport, le ou les datasets utilisés, Le code source), en respectant les dates de
+remise indiquées pour chaque étape dans le tableau ci-dessous.
+
+
+
+ Livrable               Contenu                        Dépôt               Date de remise
+ 1. Partie 1            - Présentation des données    Classroom            Jeudi 17
+                        sources et du sujet d’analyse                      décembre 2026
+                        Dans cette partie, vous devez
+                        présenter le sujet d’analyse
+                        choisi parmi la liste donnée.
+                        Le ou les datasets associés à
+                        ce sujet doivent contenir une
+                        quantité de données
+                        suffisante pour permettre
+                        une analyse selon les
+                        différentes approches
+                         théoriques étudiées en
+                         cours.
+                         - Préparation des données
+                         (Nettoyage, remplissage des
+                         données manquantes...)
+                         - Analyse des données. Cette
+                         partie consiste à réaliser une
+                         analyse descriptive des
+                         données, afin d’en
+                         extraire une première
+                         synthèse des informations
+                         clés contenues dans le
+                         dataset choisi, utiliser des
+                         technique d’analyse, de
+                         visualisation et/ou de
+                         clustering.
+ 2. Partie 2             L’objectif de cette partie       Classroom   lundi 23 janvier
+                         est :                                        2027
+                         -de construire un ensemble
+                         de modèles de prédiction de
+                         la variable «class», en
+                         s'appuyant sur les différents
+                         algorithmes de machine
+                         learning étudiés en cours. Le
+                         choix du modèle final devra
+                         être justifié par une analyse
+                         approfondie et rigoureuse
+                         des performances
+                         obtenues.
+                         - de mise en place d’une
+                         application fonctionnelle
+                         permettant d’utiliser le
+                         modèle final pour la
+                         prédiction de nouvelles
+                         observations.
+
+
+3. Utilisation de l'IA
+
+Les outils d'IA peuvent être utilisés comme assistant d'apprentissage et de
+programmation.
+
+Vous devez cependant comprendre, vérifier et tester tout code utilisé et être capable de
+l'expliquer lors de la présentation.
+
+
+
+4. Présentation finale (Validation en présentiel)
+
+Chaque étudiant doit être capable de présenter et d'expliquer sa contribution.
+

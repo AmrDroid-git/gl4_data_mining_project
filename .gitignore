@@ -1,0 +1,14 @@
+# caches / local junk
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# secrets / env
+.env
+
+# temporary exploration data (not committed)
+tmp/
+scratch/
+*.tmp
