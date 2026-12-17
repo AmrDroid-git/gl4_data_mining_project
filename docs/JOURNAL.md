@@ -21,17 +21,21 @@ We chose **delay prediction on Indian domestic flights and railways** (`class`: 
 
 ## Progress & Next Steps
 
-1. **Done (Flight Phase 2 — Complete):**
+1. **Done (Flight Phase 1 & Phase 2 — Cleaning & Enrichment):**
    - Cleaned `flight4_raw.csv` into a route-by-weekday congestion lookup (`route_sched_flights`, `route_active_airlines`) and merged `flight2.csv` + `flight3.csv` (`merge_and_enrich_flights.py`).
    - Backfilled missing weather fields on all 185 `flight3.csv` rows via the Open-Meteo archive API (`enrich_weather.py`).
-   - Reconstructed 81 `-1` `act_arr` timestamps and dropped sparse/constant/leakage columns (`flight_number`, `cancelled`, `air_time_min`, `delay_category_5`) via `clean_merged_columns.py`, yielding **`flight/phase2_cleaning/flights_merged_clean.csv` (10,817 rows × 29 columns, 0 nulls)** with binary target `class` (`0`: **7,225 [66.8%]**, `1`: **3,592 [33.2%]**).
-2. **Next (Train Domain):** Profile (`train/phase1_profiling/`) and clean (`train/phase2_cleaning/`) `train/phase0_raw/train1.csv` (15,000 Indian Railways records), then enrich missing weather features via Open-Meteo.
-3. **Next (EDA, Clustering & Modeling):** Perform exploratory analysis, clustering, and supervised classification (`class`) on both clean datasets.
-
-## Next Steps
-
-2. **Done (Train Phase 1 & Phase 2 — Complete):**
-   - Profiled `train/phase0_raw/train1.csv` (`train/phase1_profiling/profile.py` & `FINDINGS.md`): verified `15,000` rows across September 2024 with `0` nulls, `100%` equality between `arr_delay` and `dep_delay`, and `100%` timestamp arithmetic consistency within $\pm 1$ min.
+   - Reconstructed 81 `-1` `act_arr` timestamps and dropped sparse/constant/leakage columns (`flight_number`, `cancelled`, `air_time_min`, `delay_category_5`) via `clean_merged_columns.py`, yielding **`flight/phase2_cleaning/flights_merged_clean.csv` (10,817 rows × 29 columns, 0 nulls)** with binary target `class` (`0`: **7,225 [66.79%]**, `1`: **3,592 [33.21%]**).
+2. **Done (Train Phase 1 & Phase 2 — Profiling, Cleaning & Enrichment):**
+   - Profiled `train/phase0_raw/train1.csv` (`train/phase1_profiling/profile.py` & `FINDINGS.md`): verified `15,000` rows across September 2024 with `0` nulls, `100%` equality between `arr_delay` and `dep_delay`, and `100%` timestamp arithmetic consistency within ±1 min.
    - Cleaned timestamps, zero-padded 5-digit `train_number`, engineered domain & station congestion features (`train_category`, `dwell_time_min`, `station_daily_trains`, `station_unique_trains`), and enriched station metadata + hourly Open-Meteo weather (`clean_trains.py`, `enrich_weather.py`), producing **`train/phase2_cleaning/trains_clean.csv` (15,000 rows × 28 columns, 0 nulls)** with binary target `class` (`0`: **9,293 [61.95%]**, `1`: **5,707 [38.05%]**).
-
-## Next Steps
+3. **Done (Phase 3 EDA — Both Domains):**
+   - Built descriptive stats scripts, summary tables (`tables/`), charts (`charts/`), and `DESCRIPTIVE_FINDINGS.md` in `flight/phase3_eda/` and `train/phase3_eda/`.
+   - Flights findings: mean delay **16.37 min** (median **3.0**, skew **5.04**); strong airline gap (SpiceJet **44.69%** / Air India **43.75%** vs. IndiGo **23.34%**), clear afternoon/evening buildup (15:00 at **48.85%** vs. 05:00 at **15.35%**), and sharp year shift (2019: **29.36%**, Jan 2020: **47.40%**, 2025: **45.95%**). Collinear pairs (`|ρ| >= 0.55`): `route_sched_flights`/`route_active_airlines` (**0.937**), `year`/`month` (**-0.742**), `humidity`/`cloudcover` (**0.597**). Leakage to drop: `dep_delay` (**ρ = 0.659** with `arr_delay`), `act_dep`, `act_arr`.
+   - Trains findings: mean delay **31.63 min** (median **7.0**, skew **12.97**, max **4,333 min**); Special/Holiday (**41.95%**) & Mail/Express (**38.73%**) lag Superfast/Shatabdi/Vande Bharat (**30.45%**); wide zone gap (SCR **49.04%**, WCR **46.95%** vs. WR **23.08%**); two **1,080 min** `dwell_time_min` outliers (train `11057`). Collinear pairs: `sch_arr_hour`/`sch_dep_hour` (**0.996**), `station_daily_trains`/`station_unique_trains` (**0.989**). Leakage to drop: `is_extreme_delay`, `act_arr`, `act_dep`.
+4. **Done (Cross-Domain Comparison — `comparison/`):**
+   - Generated `tables/cross_domain_overview.csv`, comparison charts (`01_flights_vs_trains_overview.png`, `02_flights_vs_trains_rain_and_weekend.png`), and `SUMMARY.md`.
+   - Key insight: **rain increases train delays (+4.46 pp: 40.97% vs. 36.52%; heavy rain >= 2 mm: 42.65%)**, whereas the raw flight reversal (**-3.97 pp**) is confounded by dry Jan 2020 winter sampling (**21.45%** of dry rows vs. **1.82%** of wet rows; gap shrinks to **-1.22 pp** within 2019 alone). Weekend effects are small in both domains (flights **-1.75 pp**, trains **+0.15 pp**).
+5. **Next (Phase 4 — Clustering & PCA):**
+   - Run K-Means + 2D PCA in `flight/phase4_clustering/` and `train/phase4_clustering/` on 8 standardized, non-leakage, non-redundant features per domain (`log1p` on `precip_mm` and train `dwell_time_min`); inspect Elbow/Silhouette and post-hoc delay rates per cluster.
+6. **Next (Partie 1 Report & Supervised Modeling):**
+   - Compile the formal Partie 1 report (methodology, cleaning, EDA, comparison, clustering/PCA) and proceed to supervised classification of `class` (with strict leakage exclusion and time-aware validation on flights).
