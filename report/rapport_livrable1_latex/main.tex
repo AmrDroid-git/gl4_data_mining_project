@@ -1,0 +1,590 @@
+% =====================================================================
+%  Livrable 1 — Partie 1 : Prévision du risque de retards (Inde)
+%  Compilation : pdflatex main.tex (2 passes)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage[a4paper,top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{caption,subcaption}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{microtype}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% ---------- Couleurs ----------
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{teal}{HTML}{2A6F97}
+\definecolor{lightgray}{HTML}{F3F5F8}
+\definecolor{midgray}{HTML}{D9DEE5}
+\definecolor{okgreen}{HTML}{2E7D32}
+\definecolor{warnred}{HTML}{B23A3A}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal}
+
+% ---------- Mise en forme ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.3em,itemsep=1.5pt}
+\captionsetup{font=small,labelfont={bf,color=navy},skip=3pt}
+\captionsetup[sub]{font=footnotesize}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\pp}{\,pp}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.5em}{}[{\color{teal}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Prévision du risque de retards — Inde}
+\fancyhead[R]{\small\color{teal}Livrable 1 — Partie 1}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Encadrés ----------
+\newtcolorbox{retenir}[1][À retenir]{enhanced,colback=lightgray,colframe=teal,
+  boxrule=0pt,leftrule=3pt,arc=1pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\bfseries\small,coltitle=teal,title={#1},attach title to upper={\,:\ },fontupper=\small}
+\newtcolorbox{synthese}{enhanced,colback=lightgray,colframe=navy,boxrule=0.6pt,arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,title={Résumé exécutif},fonttitle=\bfseries,
+  colbacktitle=navy,coltitle=white}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+% =====================================================================
+% PAGE DE GARDE
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7.2cm]current page.north east);
+  \fill[teal] ([yshift=-7.2cm]current page.north west) rectangle ([yshift=-7.5cm]current page.north east);
+  \fill[navy] (current page.south west) rectangle ([yshift=1.1cm]current page.south east);
+  \node[anchor=north west,text=white,font=\large\bfseries] at ([xshift=1.8cm,yshift=-1.4cm]current page.north west)
+     {Machine Learning \& Data Mining};
+  \node[anchor=north west,text=white!80!teal,font=\normalsize] at ([xshift=1.8cm,yshift=-2.05cm]current page.north west)
+     {Ingénieur Informatique Génie Logiciel — 4\textsuperscript{e} année (GL4) · Semestre S1};
+  \node[anchor=north west,text=white,font=\fontsize{25}{30}\selectfont\bfseries,text width=17cm,align=left]
+     at ([xshift=1.8cm,yshift=-3.2cm]current page.north west)
+     {Prévision du risque de retards\\des vols et des trains en Inde};
+  \node[anchor=south,text=white,font=\small] at ([yshift=0.4cm]current page.south)
+     {Méthodologie CRISP-DM · Sujet 1 : Prévision de risque de retards pour les trains et les avions};
+\end{tikzpicture}
+
+\vspace*{7.2cm}
+{\Large\bfseries\color{teal} Livrable 1 — Partie 1}\\[3pt]
+{\large\color{navy} Démarche CRISP-DM : Sujet, Données, Préparation, EDA \& Clustering}
+
+\vspace{1.0cm}
+\begin{center}
+\begin{tikzpicture}
+  \node[fill=lightgray,draw=midgray,rounded corners=3pt,inner sep=10pt,text width=11.2cm,align=center]{%
+    {\color{navy}\small\bfseries CHIFFRES CLÉS DES JEUX PROPRES}\\[6pt]
+    \begin{tabular}{@{}c@{\hspace{1.2cm}}c@{}}
+      {\Huge\bfseries\color{teal}10\,817} & {\Huge\bfseries\color{teal}15\,000}\\
+      vols intérieurs (29 colonnes) & arrêts de trains (28 colonnes)\\[2pt]
+      {\color{navy}\bfseries 33{,}21\,\% en retard} & {\color{navy}\bfseries 38{,}05\,\% en retard}
+    \end{tabular}\\[5pt]
+    {\footnotesize Cible \code{class} = 1 si \code{arr\_delay} $\geq$ 15 min · 0 valeur nulle}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{1.0cm}
+\begin{minipage}[t]{0.48\textwidth}
+  {\color{teal}\bfseries\small ÉQUIPE}\\[2pt]
+  {\color{navy}\rule{2.5cm}{1pt}}\\[4pt]
+  Slama Amr\\
+  Ayed AbdelHakim\\
+  Ben Yarou Adem\\
+  Djebbi Mohamed Nadhir
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  {\color{teal}\bfseries\small INFORMATIONS}\\[2pt]
+  {\color{navy}\rule{2.5cm}{1pt}}\\[4pt]
+  \textbf{Module :} Machine Learning \& Data Mining\\
+  \textbf{Niveau :} GL4 — Semestre S1\\
+  \textbf{Date de remise :} 17 décembre 2026\\
+  \textbf{Dépôt GitHub :} \code{gl4\_data\_mining\_project}
+\end{minipage}
+\end{titlepage}
+
+% =====================================================================
+% SOMMAIRE + RÉSUMÉ
+% =====================================================================
+\setcounter{page}{2}
+{\small
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{\color{navy}Sommaire}
+\tableofcontents}
+
+\vspace{0.4cm}
+\begin{synthese}
+\begin{itemize}[leftmargin=1.1em]
+  \item \textbf{Sujet 1 :} prédire le risque de retard (\code{class} = 1 si retard à l'arrivée $\geq$ 15 min) sur \textbf{deux domaines indiens} : vols intérieurs et trains.
+  \item \textbf{Données propres :} \textbf{10\,817 vols} (fusion \code{flight2}+\code{flight3}, congestion \code{flight4}) et \textbf{15\,000 arrêts} de trains (sept.~2024), enrichis via l'API météo Open-Meteo — \textbf{0 valeur nulle}.
+  \item \textbf{Cible :} 33{,}21\,\% de vols et 38{,}05\,\% d'arrêts en retard ; distributions très asymétriques (skew 5{,}04 vs 12{,}97).
+  \item \textbf{Constat clé :} la pluie augmente les retards ferroviaires (\textbf{+4{,}46\pp}) ; l'effet inverse côté vols ($-$3{,}97\pp) est un \textbf{biais saisonnier} (janvier~2020).
+  \item \textbf{Clustering :} K-Means sans fuite ($k=4$ vols, $k=3$ trains), stable et significatif post-hoc, mais d'effet modeste (V de Cramér $< 0{,}08$) : la Partie~2 misera sur les variables catégorielles et des modèles non linéaires.
+\end{itemize}
+\end{synthese}
+
+\newpage
+% =====================================================================
+\section{Phase 1 — Compréhension métier \& choix du sujet}
+% =====================================================================
+\textbf{Problématique.} Les retards dégradent la ponctualité, la correspondance des passagers et la planification des opérateurs. Nous cherchons à \textbf{anticiper le risque de retard} d'un vol ou d'un arrêt de train à partir d'informations disponibles \emph{avant} l'événement (horaire, opérateur, itinéraire, congestion, météo).
+
+\textbf{Cible binaire commune.} \code{class} = 1 si \code{arr\_delay} $\geq$ 15 min (norme de ponctualité aérienne), 0 sinon — même seuil pour les deux domaines afin de les comparer.
+
+\textbf{Deux domaines complémentaires.} Les vols (réseau de hubs, effet « boule de neige » horaire, compagnies) et les trains (réseau maillé de 3\,126 gares, hiérarchie de priorité des trains, mousson) offrent des mécanismes de retard différents, analysés \textbf{séparément} puis comparés.
+
+\subsection*{La démarche CRISP-DM (itérative)}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  ph/.style={draw=#1,fill=#1!10,rounded corners=3pt,minimum width=2.62cm,minimum height=2.05cm,
+             text width=2.38cm,align=center,font=\scriptsize,line width=0.8pt},
+  arr/.style={-{Stealth[length=2mm]},line width=0.9pt,color=navy}]
+  \node[ph=okgreen] (p1) {\textbf{1. Métier}\\[2pt]Compréhension du sujet, cible \code{class}\\[3pt]\textcolor{okgreen}{\textbf{Partie 1}}};
+  \node[ph=okgreen,right=0.2cm of p1] (p2) {\textbf{2. Données}\\[2pt]Compréhension : profilage, EDA\\[3pt]\textcolor{okgreen}{\textbf{Partie 1}}};
+  \node[ph=okgreen,right=0.2cm of p2] (p3) {\textbf{3. Préparation}\\[2pt]Nettoyage, fusion, météo\\[3pt]\textcolor{okgreen}{\textbf{Partie 1}}};
+  \node[ph=teal,right=0.2cm of p3] (p4) {\textbf{4. Modélisation}\\[2pt]Clustering/PCA\\Classifieurs\\[3pt]\textcolor{okgreen}{\textbf{P1}} / \textcolor{warnred}{\textbf{P2}}};
+  \node[ph=teal,right=0.2cm of p4] (p5) {\textbf{5. Évaluation}\\[2pt]Indices internes\\Scores de prédiction\\[3pt]\textcolor{okgreen}{\textbf{P1}} / \textcolor{warnred}{\textbf{P2}}};
+  \node[ph=warnred,right=0.2cm of p5] (p6) {\textbf{6. Déploiement}\\[2pt]Application\\de prédiction\\[3pt]\textcolor{warnred}{\textbf{Partie 2}}};
+  \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6} \draw[arr] (\a) -- (\b);
+  \draw[arr,dashed,teal] (p3.south) to[bend left=25] node[below,font=\scriptsize]{itérations (retour au profilage)} (p2.south);
+  \draw[arr,dashed,teal] (p5.north) to[bend right=15] node[above,font=\scriptsize]{réévaluation du besoin} (p1.north);
+\end{tikzpicture}
+\caption{Les 6 phases CRISP-DM : livré en Partie 1 (vert), mixte (sarcelle : volet non supervisé en P1, supervisé en P2), prévu en Partie 2 (rouge, 23 janvier 2027).}
+\end{figure}
+
+\subsection*{Justification du choix et pistes écartées (\code{docs/JOURNAL.md})}
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{3.1cm}P{1.9cm}L@{}}
+\toprule
+\textbf{Piste} & \textbf{Décision} & \textbf{Raison}\\
+\midrule
+Tunisie & \textcolor{warnred}{Abandonnée} & Aucun jeu public de retards ; \code{catalog.data.gov.tn} instable ; refus des sujets génériques de repli (scraping immobilier \code{tayara.tn} / \code{mubawat.tn}).\\
+Arabie Saoudite (vols) & \textcolor{warnred}{Abandonnée} & $\sim$2 jours d'investigation : \code{adsblol} = coordonnées radar/MLAT brutes sans horaires ni retard ; plannings \code{RUH} sans arrivées réelles $\Rightarrow$ retard incalculable.\\
+États-Unis (US BTS 2024) & \textcolor{warnred}{Rejetée} & Jeu Kaggle déjà standardisé, « clé en main » : contraire à l'exigence de collecte, nettoyage et enrichissement de données brutes.\\
+\code{flight1.csv} & \textcolor{warnred}{Supprimé} & Après profilage : prix/itinéraires uniquement (aucun retard réel) et artefacts synthétiques (Akasa Air en 2019, TruJet en 2025, \code{"non-stop"} étiqueté \code{"1 Long layover"}).\\
+\textbf{Inde (vols + trains)} & \textcolor{okgreen}{\textbf{Retenue}} & Vrais retards opérationnels \emph{et} vrai travail d'ingénierie : sources hétérogènes, anomalies horaires, vocabulaires à harmoniser, enrichissement météo.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{retenir}[Critère de sélection]
+il fallait \textbf{à la fois} une vraie vérité terrain de retard (horaires prévus \emph{et} réels) et un réel besoin de nettoyage/enrichissement. Seul le couple Inde vols + trains satisfait les deux conditions.
+\end{retenir}
+
+\newpage
+% =====================================================================
+\section{Phase 2 — Compréhension des données : sources \& profilage}
+% =====================================================================
+\begin{retenir}[Itération CRISP-DM]
+le profilage (\code{phase1\_profiling/}) a précédé la préparation ; l'EDA (\code{phase3\_eda/}) et la comparaison (\code{comparison/}) ont ensuite approfondi la compréhension \emph{sur les données propres} (Section~4).
+\end{retenir}
+
+\begin{table}[H]
+\centering\footnotesize
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{2.25cm}P{2.15cm}P{2.5cm}L@{}}
+\toprule
+\textbf{Fichier} & \textbf{Volume brut} & \textbf{Période} & \textbf{Contenu \& constats de profilage}\\
+\midrule
+\code{flight2.csv} & 10\,718 × 29 & 02/01/2019 – 31/01/2020 & Horaires prévus/réels, retards, météo, 5 aéroports. 10 doublons ; \code{Status}=0 $\Rightarrow$ 1440 min (proxy d'annulation).\\
+\code{flight3.csv} & 190 × 18 & 04/01/2025 – 27/09/2025 & Retards + annulations (5), 12 aéroports ; \textbf{sans météo}.\\
+\code{flight4\_raw} / \code{\_clean} & 113\,339 / 33\,734 × 11 & validité 2018–2025 & Plannings uniquement (\textbf{aucun retard}), noms de villes $\Rightarrow$ table de congestion.\\
+\code{train1.csv} & 15\,000 × 9 & 01–30/09/2024 & 3\,031 trains, 3\,126 gares ; 0 nulle, 0 doublon ; \code{arr\_delay} = \code{dep\_delay} sur 100\,\% des lignes ; cohérence horaire 100\,\% à $\pm$1 min.\\
+API Open-Meteo & — & horaire & Archive météo historique (sans clé) : vent, pluie, humidité, pression, nébulosité.\\
+\textcolor{warnred}{\code{flight1.csv}} & 15\,000 × 12 & 2019–2025 & \textcolor{warnred}{Exclu et supprimé} (voir Section~1).\\
+\bottomrule
+\end{tabularx}
+\caption{Sources brutes (\code{phase0\_raw/}). Licences marquées « TBD » dans \code{docs/LINKS.md} : \emph{à vérifier} sur les pages sources (Annexe).}
+\end{table}
+
+\textbf{Constats de profilage déterminants.}
+\begin{itemize}
+  \item \textbf{Vols :} le signal de retard n'existe que dans \code{flight2} et \code{flight3} ; leurs périodes ne se recouvrent pas $\Rightarrow$ fusion par empilement harmonisé, \code{flight4} servant de \emph{lookup} (route × jour).
+  \item \textbf{Vocabulaires à unifier :} 21 libellés de compagnies $\rightarrow$ 15 (ex.\ \code{Indigo}$\rightarrow$\code{IndiGo}, \code{Go First}$\rightarrow$\code{GoAir}) ; codes IATA vs noms de villes ; aucune coordonnée GPS.
+  \item \textbf{Trains :} le 1\textsuperscript{er} chiffre du numéro de train encode la priorité (0 = Special/Holiday, 1 = Mail/Express, 2 = Superfast) et discrimine déjà les retards (42{,}0\,\% / 38{,}7\,\% / 30{,}5\,\%).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.38\textwidth}\centering
+  \includegraphics[height=6.4cm]{images/map_airports.png}
+  \caption{Aéroports internationaux et douaniers (BOM, DEL, BLR, CCU, HYD…).}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.58\textwidth}\centering
+  \includegraphics[height=6.4cm]{images/map_railways.jpg}
+  \caption{Réseau ferroviaire indien (schéma) et zones ferroviaires.}
+\end{subfigure}
+\caption{Contexte géographique des deux domaines (cartes issues de \code{docs/maps/}).}
+\end{figure}
+
+\newpage
+% =====================================================================
+\section{Phase 3 — Préparation, nettoyage \& enrichissement}
+% =====================================================================
+Scripts exécutés dans l'ordre (dossiers \code{phase2\_cleaning/}) :
+\begin{itemize}
+  \item \textbf{Vols :} \code{merge\_and\_enrich\_flights.py} $\rightarrow$ \code{enrich\_weather.py} $\rightarrow$ \code{clean\_merged\_columns.py}
+  \item \textbf{Trains :} \code{clean\_trains.py} $\rightarrow$ \code{enrich\_weather.py}
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}LL@{}}
+\toprule
+\textbf{Étape} & \textbf{Vols} & \textbf{Trains}\\
+\midrule
+Entrée brute & \code{flight2} (10\,718×29) + \code{flight3} (190×18) + \code{flight4} & \code{train1} (15\,000×9)\\
+Doublons \& annulations & 10 doublons retirés ; 79 vols annulés filtrés (74 \code{flight2}, 5 \code{flight3}) & 0 doublon, aucune annulation\\
+Horodatages & 9 retards « minuit » ($>$1300 min) corrigés ; 81 \code{act\_arr} = \code{-1} reconstruits (\code{sched\_arr} + \code{arr\_delay}) & Horloges 12 h $\rightarrow$ 24 h ; \code{train\_number} zéro-paddé à 5 chiffres\\
+Harmonisation & Compagnies normalisées, IATA $\rightarrow$ villes & \code{train\_category} (1\textsuperscript{er} chiffre), \code{dwell\_time\_min}\\
+Congestion & \code{flight4} : \code{route\_sched\_flights}, \code{route\_active\_airlines} par (origine, destination, jour) ; jointure \textbf{99{,}99\,\%} (10\,816/10\,817) & \code{station\_daily\_trains}, \code{station\_unique\_trains}\\
+Enrichissement & Météo Open-Meteo pour les 185 vols \code{flight3} (codes WMO $\rightarrow$ vocabulaire \code{flight2}) & Métadonnées gares (nom, zone, État ; \code{datameet/railways}) + météo horaire pour 15\,000 lignes\\
+Colonnes retirées & \code{flight\_number} (98{,}3\,\% vide), \code{cancelled} (constante), \code{air\_time\_min} (vide + fuite), \code{delay\_category\_5} (fuite) & \code{dep\_delay} (identique à \code{arr\_delay}) ; \code{year}/\code{month} constants\\
+Cible & \code{class} : 7\,225 (66{,}79\,\%) / 3\,592 (33{,}21\,\%) & \code{class} : 9\,293 (61{,}95\,\%) / 5\,707 (38{,}05\,\%) ; \code{is\_extreme\_delay} ($>$720 min)\\
+\midrule
+\textbf{Sortie} & \textbf{\code{flights\_merged\_clean.csv}} : \textbf{10\,817 × 29}, 0 nulle (10\,632 \code{flight2} + 185 \code{flight3}) & \textbf{\code{trains\_clean.csv}} : \textbf{15\,000 × 28}, 0 nulle\\
+\bottomrule
+\end{tabularx}
+\caption{Pipeline de préparation, avant/après, par domaine.}
+\end{table}
+
+\begin{tcolorbox}[enhanced,colback=lightgray,colframe=warnred,boxrule=0pt,leftrule=3pt,arc=1pt,
+  title={Règles de modélisation issues de la préparation},fonttitle=\bfseries\small,coltitle=warnred,
+  colbacktitle=lightgray,left=6pt,top=2pt,bottom=3pt,fontupper=\small]
+\begin{itemize}
+  \item \textbf{Anti-fuite (\emph{target leakage}) :} exclure \code{arr\_delay}, \code{dep\_delay} ($\rho$ = 0{,}659 avec \code{arr\_delay}), \code{act\_dep}, \code{act\_arr} (vols) ; \code{arr\_delay}, \code{is\_extreme\_delay}, \code{act\_arr}, \code{act\_dep} (trains).
+  \item \textbf{Paires colinéaires} (garder une variable) : \code{route\_sched\_flights}/\code{route\_active\_airlines} ($\rho$ = 0{,}937), \code{humidity}/\code{cloudcover} (0{,}597), \code{sch\_arr\_hour}/\code{sch\_dep\_hour} (0{,}996), \code{station\_daily\_trains}/\code{station\_unique\_trains} (0{,}989).
+  \item \textbf{Transformations :} \code{log1p} sur \code{precip\_mm} (deux domaines) et \code{dwell\_time\_min} (trains), puis standardisation.
+  \item \textbf{Qualité :} \code{railway\_zone} inconnue sur 66{,}5\,\% des lignes et \code{state} sur 66{,}4\,\% $\Rightarrow$ usage exploratoire uniquement.
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+% =====================================================================
+\section{Analyse exploratoire \& comparaison inter-domaines}
+% =====================================================================
+\subsection{Distribution des retards, équilibre de la cible et répartition temporelle}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/cmp_overview.png}
+\caption{Taux de retard, sévérité (médiane → p99) et profil horaire, vols vs trains (\code{comparison/charts/}).}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{lightgray}{white}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Indicateur (\code{arr\_delay})} & \textbf{Vols} & \textbf{Trains}\\
+\midrule
+\code{class} = 1 (retard $\geq$ 15 min) & 33{,}21\,\% & 38{,}05\,\%\\
+Moyenne / médiane (min) & 16{,}37 / 3{,}0 & 31{,}63 / 7{,}0\\
+Min / max (min) · asymétrie & $-$61 / 887 · 5{,}04 & 0 / 4\,333 · 12{,}97\\
+p95 / p99 (min) & 89 / 200 & 140 / 396\\
+Cas particuliers & 3\,346 arrivées en avance (30{,}9\,\%) & 5\,525 retards nuls (36{,}8\,\%)\\
+\bottomrule
+\end{tabular}
+\caption{Statistiques descriptives de la cible (\code{comparison/tables/cross\_domain\_overview.csv}).}
+\end{table}
+
+\begin{retenir}
+classes \textbf{modérément déséquilibrées} dans les deux domaines ; les trains ont un retard moyen presque \textbf{double} et une queue bien plus lourde (max 4\,333 min, 41 arrêts $>$ 12 h) $\Rightarrow$ médiane et \code{log1p} plutôt que moyenne brute.
+\end{retenir}
+
+\textbf{Répartition temporelle (vols).} 2019 : 29{,}36\,\% ($n$ = 8\,495, surtout nov.–déc.) ; janvier 2020 : 47{,}40\,\% ($n$ = 2\,137) ; 2025 : 45{,}95\,\% ($n$ = 185).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/fl_month_weather.png}
+\caption{Vols : taux de retard par mois et par libellé météo — janvier (n = 2\,179) à 47\,\% révèle le biais d'échantillonnage (cf.\ Section~4.4).}
+\end{figure}
+
+\subsection{Facteurs opérationnels — vols}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{images/fl_airline_route.png}\\[2pt]
+\includegraphics[width=0.94\textwidth]{images/fl_hour_dow.png}
+\caption{Vols : taux de retard par compagnie, route majeure ($n\geq50$), heure de départ et jour.}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Compagnies :} IndiGo la plus ponctuelle (23{,}34\,\%, $n$ = 4\,045) vs SpiceJet (44{,}69\,\%) et Air India (43{,}75\,\%).
+  \item \textbf{Effet boule de neige :} 15\,h culmine à 48{,}85\,\% contre 15{,}35\,\% à 5\,h ; \code{sched\_dep\_hour} est la variable non-fuyante la plus corrélée ($\rho$ = 0{,}159 avec \code{class}).
+  \item \textbf{Routes :} BOM$\rightarrow$DEL 40{,}83\,\% vs BLR$\rightarrow$BOM 26{,}01\,\%.
+\end{itemize}
+
+\subsection{Facteurs opérationnels — trains}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{images/tr_category_stations.png}\\[2pt]
+\includegraphics[width=0.94\textwidth]{images/tr_weather_dwell.png}
+\caption{Trains : taux de retard par catégorie, gare (hubs $n\geq40$), météo et durée d'arrêt.}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Priorité de service :} Special/Holiday 41{,}95\,\% (moy.\ 51{,}86 min) et Mail/Express 38{,}73\,\% vs Superfast/Shatabdi/Vande Bharat 30{,}45\,\%.
+  \item \textbf{Zones (connues, $n\geq200$) :} SCR 49{,}04\,\% et WCR 46{,}95\,\% vs WR 23{,}08\,\% ; gares BSL 52{,}63\,\% vs ANND 10{,}00\,\%.
+  \item \textbf{Outliers \code{dwell\_time\_min} :} deux arrêts de 1\,080 min (train \code{11057} à \code{CSMT}) $\Rightarrow$ \code{log1p}. Profil horaire bien plus plat que pour les vols (36{,}06\,\% à 40{,}47\,\%).
+\end{itemize}
+
+\subsection{Comparaison inter-domaines : pluie, saisonnalité et week-end}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/cmp_rain_weekend.png}
+\caption{Taux de retard par classe de précipitations et semaine vs week-end.}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}LL@{}}
+\toprule
+\textbf{Effet} & \textbf{Vols} & \textbf{Trains}\\
+\midrule
+Pluie (\code{precip\_mm} $>$ 0) & Brut : 29{,}58\,\% (pluie) vs 33{,}55\,\% (sec), \textbf{$-$3{,}97\pp} — \emph{confondu} : janvier 2020 (47{,}40\,\%) = 21{,}45\,\% des lignes sèches vs 1{,}82\,\% des pluvieuses ; en 2019 seul : \textbf{$-$1{,}22\pp} & 40{,}97\,\% vs 36{,}52\,\%, \textbf{+4{,}46\pp} ; pluie forte ($\geq$ 2 mm) : 42{,}65\,\% — mois unique, sans confusion saisonnière\\
+Week-end & 31{,}98\,\% vs 33{,}73\,\% (\textbf{$-$1{,}75\pp}) & 38{,}15\,\% vs 38{,}00\,\% (\textbf{+0{,}15\pp})\\
+Signal linéaire max. & $|\rho|$ = 0{,}187 (\code{sched\_dep\_hour}) & $|\rho|$ = 0{,}093 (\code{dwell\_time\_min})\\
+\bottomrule
+\end{tabularx}
+\caption{Effets contextuels comparés (corrélations de Spearman avec \code{arr\_delay}, hors fuite).}
+\end{table}
+
+\begin{retenir}
+la pluie \textbf{augmente réellement} les retards ferroviaires ; l'effet apparemment inverse côté vols est un \textbf{artefact temporel} (2019 : 29{,}36\,\% · jan.~2020 : 47{,}40\,\% · 2025 : 45{,}95\,\%). Le week-end est quasi neutre. Les signaux univariés étant faibles, interactions et variables catégorielles seront déterminantes.
+\end{retenir}
+
+% =====================================================================
+\section{Phases 4 \& 5 (non supervisé) — Clustering, PCA \& évaluation}
+% =====================================================================
+\subsection{Protocole sans fuite (\code{cluster\_and\_pca.py})}
+\begin{table}[H]
+\centering\footnotesize
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}LL@{}}
+\toprule
+ & \textbf{Vols} & \textbf{Trains}\\
+\midrule
+3 var.\ opérationnelles & \code{sched\_dep\_hour}, \code{distance\_km}, \code{route\_sched\_flights} & \code{sch\_arr\_hour}, \code{log1p(dwell\_time\_min)}, \code{station\_daily\_trains}\\
+5 var.\ météo & \code{windspeed\_kmph}, \code{log1p(precip\_mm)}, \code{humidity}, \code{visibility}, \code{pressure} & \code{windspeed\_kmph}, \code{log1p(precip\_mm)}, \code{humidity}, \code{pressure}, \code{cloudcover}\\
+Exclues & fuite + \code{class} ; doublons colinéaires ; \code{year}/\code{month}/\code{source\_file} (biais jan.~2020) & fuite + \code{class} ; doublons colinéaires ; calendrier (mois unique)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\vspace{-4pt}
+Standardisation, K-Means (\code{random\_state=42}, \code{n\_init=30}), $k \in [2,8]$ ; Silhouette sur un échantillon fixe de 4\,000 points ; \code{class} et \code{arr\_delay} utilisés \textbf{uniquement post-hoc}.
+
+\subsection{Choix de \texorpdfstring{$k$}{k} et validation}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{images/fl_k_validation.png}\\[1pt]
+\includegraphics[width=0.97\textwidth]{images/tr_k_validation.png}
+\caption{Coude, Silhouette et Davies-Bouldin selon $k$ (haut : vols, $k=4$ ; bas : trains, $k=3$).}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Vols, $k=4$ :} $k=6$ a une meilleure Silhouette (0{,}2986) mais isole une poche de 257 vols (2{,}4\,\%) à visibilité atypique (19{,}4 km) ; $k=4$ garde des régimes interprétables (min.\ 5{,}6\,\%).
+  \item \textbf{Trains, $k=3$ :} pic net de Silhouette (0{,}1659) et coude ; 3 régimes de mousson équilibrés (min.\ 9{,}1\,\%).
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{lightgray}{white}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Critère} & \textbf{Vols ($k=4$)} & \textbf{Trains ($k=3$)}\\
+\midrule
+Silhouette ($n$ = 4\,000) / Davies-Bouldin & 0{,}2624 / 1{,}4704 & 0{,}1659 / 1{,}9913\\
+Calinski-Harabasz & 2\,365{,}5 & 2\,219{,}1\\
+Stabilité (ARI, 5 seeds) min / moy. & 0{,}9954 / 0{,}9968 & 1{,}0000 / 1{,}0000$^{\dagger}$\\
+Ward hiérarchique : ARI vs K-Means & 0{,}5326 & 0{,}6544\\
+GMM (cov.\ complète) : Silhouette & 0{,}0394 & 0{,}0114\\
+Variance PCA 2D (PC1 + PC2) & 41{,}03\,\% & 36{,}23\,\%\\
+$\chi^2$ cluster × \code{class} ($p$) & 66{,}35 ($2{,}58\cdot10^{-14}$) & 21{,}28 ($2{,}40\cdot10^{-5}$)\\
+V de Cramér & 0{,}0783 & 0{,}0377\\
+Kruskal-Wallis sur \code{arr\_delay} ($p$) & 112{,}69 ($2{,}90\cdot10^{-24}$) & 18{,}94 ($7{,}73\cdot10^{-5}$)\\
+\bottomrule
+\end{tabular}
+\caption{Validation interne, croisée et post-hoc (\code{k\_metrics.csv}, \code{FINDINGS.md}).}
+\end{table}
+\vspace{-6pt}
+{\footnotesize $^{\dagger}$ Avec \code{n\_init=10}, les seeds 0 et 123 tombaient dans un minimum local (inertie 92\,641{,}7, ARI 0{,}1560) ; \code{n\_init=30} fait converger les 5 seeds vers la même partition (inertie 92\,596{,}8). \textbf{Ablation météo seule} (5 variables) : Silhouette 0{,}2753, ARI 0{,}9771 vs la partition complète — la météo porte presque toute la structure. Le GMM échoue à cause de la pluie à forte inflation de zéros.}
+
+\subsection{Profils des clusters (évaluation post-hoc)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{images/fl_pca_delay.png}
+\caption{Vols : projection PCA 2D des 4 régimes et taux de retard post-hoc par cluster.}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}rrrL@{}}
+\toprule
+\textbf{Cluster vols} & \textbf{$n$ (\%)} & \textbf{Retard} & \textbf{Moy./méd.} & \textbf{Traits (unités d'origine)}\\
+\midrule
+C0 Faible trafic, sec (DEL/CCU) & 3\,938 (36{,}4) & \textbf{38{,}07\,\%} & 20{,}2 / 7{,}0 & volume route 111{,}7 ; humidité 42{,}6\,\% ; 83{,}7\,\% en 2019\\
+C1 Long-courrier chargé, humide (BLR) & 2\,671 (24{,}7) & 30{,}36\,\% & 16{,}4 / 3{,}0 & 1\,735{,}9 km ; volume 197{,}9 ; humidité 76{,}8\,\%\\
+C2 Pluvieux / faible visibilité & 608 (5{,}6) & 29{,}28\,\% & 11{,}8 / 0{,}0 & pluie 3{,}75 mm ; visibilité 7{,}79 km ; départ 15{,}4\,h\\
+C3 Court-courrier chargé (BLR/BOM) & 3\,600 (33{,}3) & 30{,}67\,\% & 12{,}9 / 0{,}0 & 969{,}3 km ; volume 177{,}3 ; 33{,}2\,\% jan.~2020\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{images/tr_pca_delay.png}
+\caption{Trains : projection PCA 2D des 3 régimes météo et taux de retard post-hoc par cluster.}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}rrrL@{}}
+\toprule
+\textbf{Cluster trains} & \textbf{$n$ (\%)} & \textbf{Retard} & \textbf{Moy./méd.} & \textbf{Traits (unités d'origine)}\\
+\midrule
+C0 Couvert humide & 9\,199 (61{,}3) & 38{,}15\,\% & 33{,}1 / 7{,}0 & nébulosité 95{,}1\,\% ; humidité 83{,}0\,\% ; pluie 0{,}09 mm\\
+C1 Pluie de mousson \& vent & 1\,359 (9{,}1) & \textbf{43{,}19\,\%} & 38{,}5 / 10{,}0 & pluie 3{,}19 mm ; vent 12{,}5 km/h ; humidité 90{,}8\,\%\\
+C2 Dégagé / calme & 4\,442 (29{,}6) & 36{,}27\,\% & 26{,}6 / 7{,}0 & nébulosité 20{,}1\,\% ; vent 8{,}0 km/h\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{images/fl_centroids.png}
+  \caption{Vols ($k=4$)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{images/tr_centroids.png}
+  \caption{Trains ($k=3$)}
+\end{subfigure}
+\caption{Centroïdes standardisés (z-scores) : la pluie (\code{log1p}) domine C2 vols et C1 trains.}
+\end{figure}
+
+\begin{tcolorbox}[enhanced,colback=lightgray,colframe=navy,boxrule=0pt,leftrule=3pt,arc=1pt,
+  title={Évaluation critique},fonttitle=\bfseries\small,coltitle=navy,colbacktitle=lightgray,
+  left=6pt,top=2pt,bottom=3pt,fontupper=\small]
+\begin{itemize}
+  \item \textbf{Écarts significatifs :} 8{,}79\pp\ entre régimes vols (C0 vs C2) ; +6{,}92\pp\ et +11{,}9 min pour la mousson ferroviaire (C1 vs C2).
+  \item \textbf{Saisonnalité (vols) :} le faible taux de C2 « pluvieux » reflète le même biais 2019 vs janvier 2020 que l'EDA.
+  \item \textbf{Mois unique (trains) :} septembre 2024 seulement — généralisation hors mousson non garantie.
+  \item \textbf{Taille d'effet modeste} (V $<$ 0{,}08) et Silhouettes moyennes : les clusters décrivent des contextes, ils ne suffisent pas à prédire \code{class}.
+\end{itemize}
+\end{tcolorbox}
+
+% =====================================================================
+\section{Phase 6 (perspective) — Synthèse \& feuille de route Partie 2}
+% =====================================================================
+\textbf{Enseignements clés de la Partie 1.}
+\begin{enumerate}
+  \item Deux jeux propres, sans valeur nulle, issus de sources réelles hétérogènes : 10\,817 vols et 15\,000 arrêts de trains.
+  \item Le retard est dominé par des facteurs \textbf{opérationnels catégoriels} : compagnie, heure (vols) ; priorité de service, gare, zone (trains).
+  \item La pluie aggrave les retards ferroviaires (+4{,}46\pp) ; côté vols, l'effet est masqué par un \textbf{biais temporel}.
+  \item Le clustering confirme des régimes météo/réseau significatifs mais d'effet faible.
+  \item Les règles anti-fuite, anti-colinéarité et \code{log1p} sont fixées et documentées (\code{AGENTS.md}).
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{lightgray}{white}
+\begin{tabularx}{\textwidth}{@{}P{3.3cm}L@{}}
+\toprule
+\textbf{Partie 2 (23/01/2027)} & \textbf{Plan}\\
+\midrule
+Préparation des features & Exclusion stricte des colonnes de fuite ; une variable par paire colinéaire ; encodage catégoriel ajusté \emph{à l'intérieur} des plis de validation croisée.\\
+Modélisation de \code{class} & Classifieurs binaires par domaine (algorithmes vus en cours), gestion du déséquilibre modéré.\\
+Validation & Découpage temporel pour les vols (2019 $\rightarrow$ 2020/2025) en plus de la CV stratifiée ; CV stratifiée pour les trains.\\
+Évaluation & Comparaison rigoureuse des performances pour justifier le modèle final de chaque domaine.\\
+Déploiement & Application fonctionnelle de prédiction de nouvelles observations à partir du modèle retenu.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\vspace{6pt}
+\appendix
+\section*{Annexe — Reproduction \& sources}
+\addcontentsline{toc}{section}{Annexe — Reproduction \& sources}
+\begin{minipage}[t]{0.44\textwidth}
+\textbf{Arborescence du dépôt}
+\begingroup\footnotesize
+\begin{verbatim}
+flight/ | train/
+  phase0_raw/         données brutes
+  phase1_profiling/   FINDINGS.md
+  phase2_cleaning/    *_clean.csv
+  phase3_eda/         tables/, charts/
+  phase4_clustering/  k_metrics.csv,
+                      cluster_profiles.csv
+comparison/           SUMMARY.md, charts/
+docs/                 JOURNAL.md, LINKS.md
+\end{verbatim}
+\endgroup
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}
+\textbf{Contenu livré}
+{\small\raggedright
+\begin{itemize}
+  \item Jeux propres : \code{flights\_merged\_clean.csv}, \code{trains\_clean.csv}
+  \item Scripts Python par phase (profilage $\rightarrow$ clustering)
+  \item Tables CSV, graphiques PNG, synthèses Markdown
+  \item Journal des décisions : \code{docs/JOURNAL.md}
+\end{itemize}}
+\end{minipage}
+
+\vspace{8pt}
+\textbf{Reproduction} (depuis la racine du dépôt, cf.\ \code{README.md})
+\begingroup\scriptsize
+\begin{verbatim}
+python flight/phase3_eda/descriptive_analysis.py && python flight/phase3_eda/plot_charts.py
+python train/phase3_eda/descriptive_analysis.py  && python train/phase3_eda/plot_charts.py
+python comparison/cross_domain_summary.py        && python comparison/plot_charts.py
+python flight/phase4_clustering/cluster_and_pca.py
+python train/phase4_clustering/cluster_and_pca.py
+\end{verbatim}
+\endgroup
+
+\vspace{4pt}
+\textbf{Sources} (licences « TBD » dans \code{docs/LINKS.md} — \emph{à vérifier} sur chaque page)
+{\footnotesize
+\begin{itemize}
+  \item \code{flight2.csv} : \url{https://www.kaggle.com/datasets/shaunakmajumdar/flight-delay}
+  \item \code{flight3.csv} : \url{https://github.com/TejShah804/India-Flight-Delay-Data-Analysis-Project}
+  \item \code{flight4\_raw/clean.csv} : \url{https://huggingface.co/datasets/Kabil007/IndianDomesticAirlineDataset}
+  \item \code{train1.csv} : \url{https://www.kaggle.com/datasets/codingsaint/sample-dataset-for-railway-train-delay}
+  \item Météo : Open-Meteo Historical Weather API — \url{https://archive-api.open-meteo.com/v1/archive}
+  \item Métadonnées gares : \url{https://raw.githubusercontent.com/datameet/railways/master/stations.json}
+  \item Exclu : \code{flight1.csv} — \url{https://www.kaggle.com/datasets/shraddha4ever20/indian-domestic-flights-dataset-20192025}
+\end{itemize}}
+
+\end{document}
