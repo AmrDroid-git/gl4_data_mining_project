@@ -1,0 +1,5 @@
+,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Dry (0),9884,33.55,16.79,4.0
+Trace (0.1-0.5),28,42.86,17.96,10.0
+Light (0.6-2.0),541,27.17,10.68,0.0
+Moderate+ (>2.0),364,32.14,13.27,1.5

@@ -1,0 +1,5 @@
+,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Low (<=5),97,24.74,9.01,0.0
+Reduced (6-9),1862,38.08,18.49,6.0
+Standard (10),8545,32.55,16.29,3.0
+High (>10),313,24.92,8.05,0.0

@@ -1,0 +1,9 @@
+weather_desc,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Moderate rain,481,46.15,44.22,12.0
+Light drizzle,4088,40.44,34.74,9.0
+Light rain,525,39.43,35.88,8.0
+Heavy rain,102,38.24,26.89,5.0
+Overcast,5357,37.3,32.51,7.0
+Clear,1416,35.95,22.49,6.0
+Partly cloudy,1983,35.75,26.66,7.0
+Sunny,1048,35.31,29.31,6.0

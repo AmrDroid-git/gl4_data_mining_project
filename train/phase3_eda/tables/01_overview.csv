@@ -1,0 +1,2 @@
+rows,cols,nulls,duplicates,date_min,date_max,class_0_count,class_1_count,delay_rate_pct,zone_unknown_or_q_pct,state_unknown_pct
+15000,28,0,0,2024-09-01,2024-09-30,9293,5707,38.05,66.47,66.36

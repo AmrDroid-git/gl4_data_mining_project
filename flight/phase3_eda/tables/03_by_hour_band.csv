@@ -1,0 +1,5 @@
+,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Night (00-05),1369,18.41,3.52,0.0
+Morning (06-11),3691,28.94,13.48,3.0
+Afternoon (12-17),1978,38.57,21.41,7.0
+Evening (18-23),3779,39.93,21.2,7.0

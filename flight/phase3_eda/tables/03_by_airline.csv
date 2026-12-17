@@ -1,0 +1,8 @@
+airline,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Akasa Air,25,52.0,26.08,15.0
+SpiceJet,1224,44.69,24.76,10.0
+Air India,1623,43.75,29.65,12.0
+Vistara,1556,39.4,17.95,9.0
+AirAsia India,1336,36.08,17.37,4.0
+GoAir,1008,28.08,16.17,1.0
+IndiGo,4045,23.34,7.55,0.0

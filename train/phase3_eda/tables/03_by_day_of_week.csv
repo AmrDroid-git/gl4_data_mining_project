@@ -1,0 +1,8 @@
+day_of_week,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Monday,2441,36.5,27.75,7.0
+Tuesday,2004,36.53,27.88,7.0
+Wednesday,1992,38.96,31.97,7.0
+Thursday,2039,38.4,33.51,7.0
+Friday,2050,39.9,31.37,8.0
+Saturday,1995,39.35,33.73,7.0
+Sunday,2479,37.19,35.19,7.0

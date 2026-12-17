@@ -1,0 +1,4 @@
+,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Short (<=1000km),2580,26.12,10.08,0.0
+Medium (1001-1500km),5312,38.22,19.66,7.0
+Long (>1500km),2925,30.36,15.93,2.0

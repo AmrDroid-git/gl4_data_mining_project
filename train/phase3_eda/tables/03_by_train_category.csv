@@ -1,0 +1,6 @@
+train_category,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Special / Holiday,1497,41.95,51.86,7.0
+Mail / Express,11690,38.73,30.32,8.0
+Passenger,36,33.33,13.39,9.0
+Superfast / Shatabdi / Vande Bharat,1770,30.45,23.65,4.0
+Suvidha Special,7,0.0,3.43,4.0

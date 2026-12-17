@@ -1,0 +1,6 @@
+route,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+BOM -> DEL,1031,40.83,18.57,8.0
+CCU -> DEL,2181,39.34,18.97,8.0
+DEL -> HYD,2040,35.15,20.91,5.0
+BLR -> DEL,2883,30.04,15.88,2.0
+BLR -> BOM,2507,26.01,9.97,0.0

@@ -1,0 +1,18 @@
+state,n,delay_rate_pct,mean_arr_delay,median_arr_delay
+Andhra Pradesh,270,48.52,35.91,13.0
+Kerala,233,45.06,25.47,11.0
+Maharashtra,543,44.01,39.74,12.0
+Madhya Pradesh,477,42.56,39.45,8.0
+Punjab,157,41.4,28.32,9.0
+Uttar Pradesh,418,39.95,28.88,9.0
+Bihar,162,39.51,33.4,7.0
+Unknown,9954,39.34,34.95,8.0
+Karnataka,604,36.42,24.38,6.0
+Assam,152,34.21,25.35,4.5
+Haryana,221,28.05,13.39,5.0
+Tamil Nadu,200,27.5,17.62,4.0
+Rajasthan,555,27.39,15.57,4.0
+Gujarat,405,25.19,10.45,3.0
+Delhi NCT,67,20.9,23.91,4.0
+West Bengal,243,18.93,10.39,2.0
+Uttarakhand,70,18.57,14.26,0.0
