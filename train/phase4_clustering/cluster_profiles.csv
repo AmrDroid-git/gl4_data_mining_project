@@ -1,0 +1,4 @@
+cluster,n,delay_rate_pct,mean_delay,median_delay,sch_arr_hour,dwell_time_min,station_daily_trains,windspeed_kmph,precip_mm,humidity,pressure,cloudcover
+0,9199,38.15,33.1,7.0,11.54,2.89,2.71,10.17,0.09,83.04,1005.37,95.14
+1,1359,43.19,38.5,10.0,11.89,2.88,2.87,12.54,3.19,90.84,1003.27,98.2
+2,4442,36.27,26.6,7.0,12.38,3.27,2.79,8.03,0.02,77.32,1005.49,20.05
